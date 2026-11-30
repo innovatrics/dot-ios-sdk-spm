@@ -9,7 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-          
+
+      # main holds the current major; an older major is released from its release/<major>.x branch.
+      - name: Check out the release branch of the major version
+        run: |
+          BRANCH="release/${RELEASE_VERSION%%.*}.x"
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git fetch --depth=1 origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git config "branch.$BRANCH.remote" origin
+            git config "branch.$BRANCH.merge" "refs/heads/$BRANCH"
+          fi
+          echo "Releasing $RELEASE_VERSION from $(git rev-parse --abbrev-ref HEAD)"
+        env:
+          RELEASE_VERSION: "${{github.event.client_payload.release_version}}"
+
       - name: Update iface and onnx version
         if: github.event.client_payload.iface_version != '' && github.event.client_payload.onnx_version != ''
         run: |

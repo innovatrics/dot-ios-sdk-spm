@@ -106,44 +106,39 @@ assert_zip_content DotFaceLite.zip
 CHECKSUM=$(sha256sum DotFaceLite.zip | awk '{print $1}')
 sed -i "s/{checksum_face_lite}/$CHECKSUM/g" Package.swift
 
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-core/$RELEASE_VERSION/DotFaceCore.zip"
-assert_zip_content DotFaceCore.zip
-CHECKSUM=$(sha256sum DotFaceCore.zip | awk '{print $1}')
+curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-core/$RELEASE_VERSION/DotFaceProCore.zip"
+assert_zip_content DotFaceProCore.zip
+CHECKSUM=$(sha256sum DotFaceProCore.zip | awk '{print $1}')
 sed -i "s/{checksum_face_core}/$CHECKSUM/g" Package.swift
 
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-verification/$RELEASE_VERSION/DotFaceVerification.zip"
-assert_zip_content DotFaceVerification.zip
-CHECKSUM=$(sha256sum DotFaceVerification.zip | awk '{print $1}')
+curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-verification/$RELEASE_VERSION/DotFaceProVerification.zip"
+assert_zip_content DotFaceProVerification.zip
+CHECKSUM=$(sha256sum DotFaceProVerification.zip | awk '{print $1}')
 sed -i "s/{checksum_verification}/$CHECKSUM/g" Package.swift
 
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-eye-gaze-liveness/$RELEASE_VERSION/DotFaceEyeGazeLiveness.zip"
-assert_zip_content DotFaceEyeGazeLiveness.zip
-CHECKSUM=$(sha256sum DotFaceEyeGazeLiveness.zip | awk '{print $1}')
-sed -i "s/{checksum_eye_gaze}/$CHECKSUM/g" Package.swift
-
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-expression-neutral/$RELEASE_VERSION/DotFaceExpressionNeutral.zip"
-assert_zip_content DotFaceExpressionNeutral.zip
-CHECKSUM=$(sha256sum DotFaceExpressionNeutral.zip | awk '{print $1}')
+curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-expression-neutral/$RELEASE_VERSION/DotFaceProExpressionNeutral.zip"
+assert_zip_content DotFaceProExpressionNeutral.zip
+CHECKSUM=$(sha256sum DotFaceProExpressionNeutral.zip | awk '{print $1}')
 sed -i "s/{checksum_expression_neutral}/$CHECKSUM/g" Package.swift
 
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-detection-fast/$RELEASE_VERSION/DotFaceDetectionFast.zip"
-assert_zip_content DotFaceDetectionFast.zip
-CHECKSUM=$(sha256sum DotFaceDetectionFast.zip | awk '{print $1}')
+curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-detection-fast/$RELEASE_VERSION/DotFaceProDetectionFast.zip"
+assert_zip_content DotFaceProDetectionFast.zip
+CHECKSUM=$(sha256sum DotFaceProDetectionFast.zip | awk '{print $1}')
 sed -i "s/{checksum_detection_fast}/$CHECKSUM/g" Package.swift
 
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-background-uniformity/$RELEASE_VERSION/DotFaceBackgroundUniformity.zip"
-assert_zip_content DotFaceBackgroundUniformity.zip
-CHECKSUM=$(sha256sum DotFaceBackgroundUniformity.zip | awk '{print $1}')
+curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-background-uniformity/$RELEASE_VERSION/DotFaceProBackgroundUniformity.zip"
+assert_zip_content DotFaceProBackgroundUniformity.zip
+CHECKSUM=$(sha256sum DotFaceProBackgroundUniformity.zip | awk '{print $1}')
 sed -i "s/{checksum_background_uniformity}/$CHECKSUM/g" Package.swift
 
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-detection-balanced/$RELEASE_VERSION/DotFaceDetectionBalanced.zip"
-assert_zip_content DotFaceDetectionBalanced.zip
-CHECKSUM=$(sha256sum DotFaceDetectionBalanced.zip | awk '{print $1}')
+curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-detection-balanced/$RELEASE_VERSION/DotFaceProDetectionBalanced.zip"
+assert_zip_content DotFaceProDetectionBalanced.zip
+CHECKSUM=$(sha256sum DotFaceProDetectionBalanced.zip | awk '{print $1}')
 sed -i "s/{checksum_detection_balanced}/$CHECKSUM/g" Package.swift
 
-curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-passive-liveness/$RELEASE_VERSION/DotFacePassiveLiveness.zip"
-assert_zip_content DotFacePassiveLiveness.zip
-CHECKSUM=$(sha256sum DotFacePassiveLiveness.zip | awk '{print $1}')
+curl -O "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-passive-liveness/$RELEASE_VERSION/DotFaceProPassiveLiveness.zip"
+assert_zip_content DotFaceProPassiveLiveness.zip
+CHECKSUM=$(sha256sum DotFaceProPassiveLiveness.zip | awk '{print $1}')
 sed -i "s/{checksum_passive}/$CHECKSUM/g" Package.swift
 
 sed -i "s/{version}/$RELEASE_VERSION/g" Package.swift
