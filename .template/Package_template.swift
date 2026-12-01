@@ -14,11 +14,11 @@ let package = Package(
             name: "DotCore",
             targets: ["DotCore", "DotSerialization", "DotProtocolBuffers", "DotCamera", "DotCapture", "DotFaceCommons"]),
         .library(
-            name: "DotFaceLite",
-            targets: ["DotFaceLite", "DotProtocolBuffers", "DotCore", "DotSerialization", "DotCamera", "DotFaceCommons", "DotCapture"]),
+            name: "DotFaceLiteDetection",
+            targets: ["DotFaceLiteDetection", "DotFaceLiteCore", "DotProtocolBuffers", "DotCore", "DotSerialization", "DotCamera", "DotFaceCommons", "DotCapture"]),
         .library(
-            name: "DotDocument",
-            targets: ["DotDocument", "DotCore", "DotSerialization", "DotCamera", "DotProtocolBuffers", "DotDocumentCommons", "DotCapture"]),
+            name: "DotDocumentDetection",
+            targets: ["DotDocumentDetection", "DotDocumentCore", "DotCore", "DotSerialization", "DotCamera", "DotProtocolBuffers", "DotDocumentCommons", "DotCapture"]),
         .library(
             name: "DotPalmDetection",
             targets: ["DotPalmDetection", "DotPalmCore", "DotCore", "DotSerialization", "DotCamera", "DotProtocolBuffers", "DotCapture"]),
@@ -30,7 +30,7 @@ let package = Package(
             targets: ["DotFingersTransformation", "DotFingersCore", "DotCore", "DotSerialization", "DotCamera", "DotProtocolBuffers", "DotCapture"]),
         .library(
             name: "DotDocumentBarcode",
-            targets: ["DotDocumentBarcode", "DotDocument", "DotCore", "DotCapture"]
+            targets: ["DotDocumentBarcode", "DotDocumentDetection", "DotDocumentCore", "DotCore", "DotSerialization", "DotCamera", "DotProtocolBuffers", "DotDocumentCommons", "DotCapture"]
         ),
         .library(
             name: "DotNfc",
@@ -71,14 +71,16 @@ let package = Package(
         .binaryTarget(name: "DotFaceCommons", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-commons/{version}/DotFaceCommons.zip", checksum: "{checksum_face_commons}"),
         .binaryTarget(name: "DotDocumentCommons", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document-commons/{version}/DotDocumentCommons.zip", checksum: "{checksum_document_commons}"),
         .binaryTarget(name: "DotNfc", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-nfc/{version}/DotNfc.zip", checksum: "{checksum_nfc}"),
-        .binaryTarget(name: "DotDocument", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document/{version}/DotDocument.zip", checksum: "{checksum_document}"),
+        .binaryTarget(name: "DotDocumentCore", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document-core/{version}/DotDocumentCore.zip", checksum: "{checksum_document_core}"),
+        .binaryTarget(name: "DotDocumentDetection", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document-detection/{version}/DotDocumentDetection.zip", checksum: "{checksum_document_detection}"),
         .binaryTarget(name: "DotDocumentBarcode", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document-barcode/{version}/DotDocumentBarcode.zip", checksum: "{checksum_document_barcode}"),
         .binaryTarget(name: "DotPalmCore", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-palm-core/{version}/DotPalmCore.zip", checksum: "{checksum_palm_core}"),
         .binaryTarget(name: "DotPalmDetection", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-palm-detection/{version}/DotPalmDetection.zip", checksum: "{checksum_palm_detection}"),
         .binaryTarget(name: "DotFingersCore", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-fingers-core/{version}/DotFingersCore.zip", checksum: "{checksum_fingers_core}"),
         .binaryTarget(name: "DotFingersDetection", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-fingers-detection/{version}/DotFingersDetection.zip", checksum: "{checksum_fingers_detection}"),
         .binaryTarget(name: "DotFingersTransformation", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-fingers-transformation/{version}/DotFingersTransformation.zip", checksum: "{checksum_fingers_transformation}"),
-        .binaryTarget(name: "DotFaceLite", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-lite/{version}/DotFaceLite.zip", checksum: "{checksum_face_lite}"),
+        .binaryTarget(name: "DotFaceLiteCore", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-lite-core/{version}/DotFaceLiteCore.zip", checksum: "{checksum_face_lite_core}"),
+        .binaryTarget(name: "DotFaceLiteDetection", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-lite-detection/{version}/DotFaceLiteDetection.zip", checksum: "{checksum_face_lite_detection}"),
         .binaryTarget(name: "DotFaceProCore", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-core/{version}/DotFaceProCore.zip", checksum: "{checksum_face_core}"),
         .binaryTarget(name: "DotFaceProVerification", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-verification/{version}/DotFaceProVerification.zip", checksum: "{checksum_verification}"),
         .binaryTarget(name: "DotFaceProExpressionNeutral", url: "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-expression-neutral/{version}/DotFaceProExpressionNeutral.zip", checksum: "{checksum_expression_neutral}"),
