@@ -2,12 +2,13 @@
 
 set -e
 
-assert_zip_content() {
-  if [ $(grep -c '>NoSuchKey<' "$1") -ne 0 ]
+download_zip() {
+  curl --fail --silent --show-error --location --output "$2" "$1"
+  if ! unzip -tq "$2" > /dev/null
   then
-   echo "Failed to download product: $2"
-   exit 1
-fi
+    echo "Downloaded component is not a valid zip: $1" >&2
+    exit 1
+  fi
 }
 
 if [ $# != 1 ]
@@ -28,8 +29,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-curl $COMPONENT_URL > temporary.checksum
-assert_zip_content temporary.checksum $COMPONENT_URL
+download_zip "$COMPONENT_URL" temporary.checksum
 echo $(sha256sum temporary.checksum | awk '{print $1}')
 rm -rf temporary.checksum
 exit 0
