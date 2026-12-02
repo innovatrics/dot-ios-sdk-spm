@@ -60,9 +60,13 @@ download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.c
 CHECKSUM=$(sha256sum DotNfc.zip | awk '{print $1}')
 sed -i "s/{checksum_nfc}/$CHECKSUM/g" Package.swift
 
-download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document/$RELEASE_VERSION/DotDocument.zip" DotDocument.zip
-CHECKSUM=$(sha256sum DotDocument.zip | awk '{print $1}')
-sed -i "s/{checksum_document}/$CHECKSUM/g" Package.swift
+download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document-core/$RELEASE_VERSION/DotDocumentCore.zip" DotDocumentCore.zip
+CHECKSUM=$(sha256sum DotDocumentCore.zip | awk '{print $1}')
+sed -i "s/{checksum_document_core}/$CHECKSUM/g" Package.swift
+
+download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document-detection/$RELEASE_VERSION/DotDocumentDetection.zip" DotDocumentDetection.zip
+CHECKSUM=$(sha256sum DotDocumentDetection.zip | awk '{print $1}')
+sed -i "s/{checksum_document_detection}/$CHECKSUM/g" Package.swift
 
 download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-document-barcode/$RELEASE_VERSION/DotDocumentBarcode.zip" DotDocumentBarcode.zip
 CHECKSUM=$(sha256sum DotDocumentBarcode.zip | awk '{print $1}')
@@ -88,9 +92,13 @@ download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.c
 CHECKSUM=$(sha256sum DotFingersTransformation.zip | awk '{print $1}')
 sed -i "s/{checksum_fingers_transformation}/$CHECKSUM/g" Package.swift
 
-download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-lite/$RELEASE_VERSION/DotFaceLite.zip" DotFaceLite.zip
-CHECKSUM=$(sha256sum DotFaceLite.zip | awk '{print $1}')
-sed -i "s/{checksum_face_lite}/$CHECKSUM/g" Package.swift
+download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-lite-core/$RELEASE_VERSION/DotFaceLiteCore.zip" DotFaceLiteCore.zip
+CHECKSUM=$(sha256sum DotFaceLiteCore.zip | awk '{print $1}')
+sed -i "s/{checksum_face_lite_core}/$CHECKSUM/g" Package.swift
+
+download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-lite-detection/$RELEASE_VERSION/DotFaceLiteDetection.zip" DotFaceLiteDetection.zip
+CHECKSUM=$(sha256sum DotFaceLiteDetection.zip | awk '{print $1}')
+sed -i "s/{checksum_face_lite_detection}/$CHECKSUM/g" Package.swift
 
 download_zip "https://s3.eu-central-1.amazonaws.com/ios-frameworks.innovatrics.com/dot-face-pro-core/$RELEASE_VERSION/DotFaceProCore.zip" DotFaceProCore.zip
 CHECKSUM=$(sha256sum DotFaceProCore.zip | awk '{print $1}')
